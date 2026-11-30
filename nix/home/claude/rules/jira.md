@@ -33,14 +33,15 @@ below are guidelines, not gates; don't rename existing tickets to match.
 - **Epic**: assign to the relevant epic for context.
 - **Blocked tickets**: flag/label clearly so they're visible in board swimlanes.
 - **Keep the description current**: when the plan, root cause, or status
-  changes, edit the description — don't add a comment saying it's wrong. Never
-  stack a correction (a comment reversing an earlier one, both left live); fix
-  the description, then collapse the obsolete comment to one line ("Superseded;
-  see description") or delete it. No edit-history notes in ticket text either
-  (e.g. "kept numbered this way so earlier comments still line up") — that's a
-  sign the ticket needs a rewrite, not a workaround.
+  changes, edit the description — don't add a comment saying it's wrong. No
+  edit-history notes in ticket text (e.g. "kept numbered this way so earlier
+  comments still line up") — that's a sign the ticket needs a rewrite, not a
+  workaround.
 - **Comments are a short log**: decisions, blockers, PR links — a few sentences
-  each, not a session transcript.
+  each, not a session transcript. A comment is a point-in-time record: add a
+  new comment for new information. Edit or delete one only if it was never
+  true or its content has no value, or when asked. A comment that was true
+  then and is outdated now stays as written; no "Superseded" stubs.
 - **Rough size guide**: description under ~3,500 characters, any single comment
   under ~1,500 — reader gives up before your last paragraph. AI-drafted text
   doesn't get a pass: whoever posts it owns trimming it to what the next reader
