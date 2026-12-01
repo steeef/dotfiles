@@ -128,6 +128,7 @@
         "steam"
         "swinsian"
         "tailscale-app"
+        "tigervnc"
         "vlc"
         "xld"
         "xscreensaver"
