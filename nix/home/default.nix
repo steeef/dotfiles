@@ -42,7 +42,7 @@
     bash
     bfs
     bun
-    cargo
+    cargo-deny
     coreutils
     cowsay
     curl
@@ -87,7 +87,7 @@
     rsnapshot
     rsync
     ruff
-    rustc
+    rustup
     shfmt
     sox
     sqlite
