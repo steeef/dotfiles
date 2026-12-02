@@ -39,9 +39,29 @@ if [[ "$name" =~ ^([A-Za-z]{2,4}-[0-9]{2,5})(-(.*))?$ ]]; then
 fi
 
 # plan commands name the ticket worked on
+plan_cmd_re='(^|[[:space:]/])(do-plan|mk-plan)([[:space:]]|$)'
 plan_key="$(printf '%s' "${prompt:-}" |
-  grep -E '(^|[[:space:]/])(do-plan|mk-plan)([[:space:]]|$)' |
+  grep -E "$plan_cmd_re" |
   grep -oE '[A-Za-z]{2,4}-[0-9]{2,5}' | head -1 | tr '[:lower:]' '[:upper:]' || true)"
+# no key in prompt: use the one ticket in the last few messages
+if [ -z "$plan_key" ] && [[ "${prompt:-}" =~ $plan_cmd_re ]]; then
+  tp="$(printf '%s' "$hook_input" | jq -r '.transcript_path // empty' 2>/dev/null || true)"
+  if [ -f "$tp" ]; then
+    # denylist: look-alikes such as SHA-256, UTF-8
+    keys="$(tail -n 300 "$tp" | jq -rs '
+      [.[] | select(.type == "user" or .type == "assistant")] | .[-8:][]
+      | .message.content
+      | if type == "string" then . else
+          (.[]? | select(.type != "thinking") | (.text // .input // .content) | tostring)
+        end' 2>/dev/null |
+      grep -oE '\b[A-Za-z]{2,4}-[0-9]{2,5}\b' | tr '[:lower:]' '[:upper:]' |
+      grep -vE '^(SHA|UTF|AES|ISO|RFC|MD|TLS|SSL|HTTP|IPV|CVE|GPT|ARM|X86|EC|RSA|GCM)-' |
+      sort -u || true)"
+    if [ -n "$keys" ] && [ "$(printf '%s\n' "$keys" | wc -l)" -eq 1 ]; then
+      plan_key="$keys"
+    fi
+  fi
+fi
 if [ -n "$plan_key" ] && [[ "$name" != "$plan_key"* ]]; then
   name="$plan_key"
 fi
