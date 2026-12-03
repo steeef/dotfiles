@@ -119,6 +119,7 @@
         "home-assistant"
         "istat-menus"
         "karabiner-elements"
+        "moonlight"
         "omnidisksweeper"
         "plex"
         "qlmarkdown"
