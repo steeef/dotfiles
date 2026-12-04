@@ -31,6 +31,11 @@ for bare in "$BASE"/*/.bare; do
     [ "$wtpath" = "$bare" ] && continue
     [ -n "$br" ] || continue
     st=$(awk -F'\t' -v b="$br" '$1==b{print $2}' <<<"$prs" | sort -u | paste -sd,)
+    # bulk list truncates on busy repos
+    if [ -z "$st" ]; then
+      st=$(timeout 30 gh pr list -R "$slug" --state all --head "$br" \
+        --json state --jq '[.[].state]|unique|join(",")' 2>/dev/null)
+    fi
     grep -qxF -- "$br" <<<"$heads" && remote=yes || remote=no
 
     # PRs can be reopened; open or live-branch work stays
