@@ -125,6 +125,7 @@
         "qlmarkdown"
         "quicklook-video"
         "raspberry-pi-imager"
+        "rex-app"
         "slack"
         "steam"
         "swinsian"
@@ -206,6 +207,10 @@
 
     CustomUserPreferences."com.tinyspeck.slackmacgap" = {
       SlackNoAutoUpdates = true;
+    };
+
+    CustomUserPreferences."com.superlogical.rex" = {
+      "Workspace.darkThemeID" = "custom-0A36025D-425A-4B39-90D1-E8FE6125C058";
     };
 
     CustomUserPreferences."com.elgato.StreamDeck" = {
