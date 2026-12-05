@@ -46,3 +46,7 @@ pi-box *args:
 # list claude skill names
 skills:
     @ls -1 nix/home/claude/skills
+
+# delete finished ~/wt worktrees; dry run unless --apply
+wt-prune *args:
+    bin/wt-prune {{args}}

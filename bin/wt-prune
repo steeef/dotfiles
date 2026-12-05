@@ -1,0 +1,81 @@
+#!/usr/bin/env bash
+# Delete ~/wt worktrees whose work is done. Dry run unless --apply.
+set -uo pipefail
+
+BASE="${CLAUDE_WORKTREE_BASE:-$HOME/wt}"
+apply=0
+only=""
+for a in "$@"; do
+  case "$a" in
+    --apply) apply=1 ;;
+    -h | --help)
+      echo "usage: wt-prune [--apply] [repo...]"
+      exit 0
+      ;;
+    *) only="$only $a" ;;
+  esac
+done
+
+removed=0 kept=0 review=0
+freed_kb=""
+for bare in "$BASE"/*/.bare; do
+  repo=$(basename "$(dirname "$bare")")
+  [ -z "$only" ] || [[ " $only " == *" $repo "* ]] || continue
+  slug=$(git -C "$bare" remote get-url origin 2>/dev/null | sed -E 's#.*github.com[:/]##; s#\.git$##')
+  head=$(git -C "$bare" symbolic-ref --short HEAD 2>/dev/null || echo main)
+  heads=$(timeout 60 git -C "$bare" ls-remote --heads origin 2>/dev/null | sed 's#.*refs/heads/##') || continue
+  prs=$(timeout 90 gh pr list -R "$slug" --state all --limit 1000 \
+    --json headRefName,state --jq '.[] | [.headRefName,.state] | @tsv' 2>/dev/null) || continue
+
+  while IFS=$'\t' read -r wtpath br; do
+    [ "$wtpath" = "$bare" ] && continue
+    [ -n "$br" ] || continue
+    st=$(awk -F'\t' -v b="$br" '$1==b{print $2}' <<<"$prs" | sort -u | paste -sd,)
+    # bulk list truncates on busy repos
+    if [ -z "$st" ]; then
+      st=$(timeout 30 gh pr list -R "$slug" --state all --head "$br" \
+        --json state --jq '[.[].state]|unique|join(",")' 2>/dev/null)
+    fi
+    grep -qxF -- "$br" <<<"$heads" && remote=yes || remote=no
+
+    # PRs can be reopened; open or live-branch work stays
+    [[ "$st" == *OPEN* ]] && {
+      kept=$((kept + 1))
+      continue
+    }
+    if [ "$remote" = yes ] && [[ "$st" != *MERGED* && "$st" != *CLOSED* ]]; then
+      kept=$((kept + 1))
+      continue
+    fi
+
+    if [ -d "$wtpath" ] && [ -n "$(git -C "$wtpath" status --porcelain 2>/dev/null)" ]; then
+      echo "REVIEW dirty   $repo/$br"
+      review=$((review + 1))
+      continue
+    fi
+    # no PR and unmerged commits: maybe never pushed
+    if [ -z "$st" ]; then
+      n=$(git -C "$bare" rev-list --count "origin/$head..$br" 2>/dev/null || echo 1)
+      [ "$n" = 0 ] || {
+        echo "REVIEW unique=$n $repo/$br"
+        review=$((review + 1))
+        continue
+      }
+    fi
+
+    size=$(du -sk "$wtpath" 2>/dev/null | awk '{print $1}')
+    echo "DELETE ${st:-no-pr}/remote=$remote $repo/$br ($((${size:-0} / 1024))M)"
+    freed_kb=$((${freed_kb:-0} + ${size:-0}))
+    if [ "$apply" = 1 ]; then
+      git -C "$bare" worktree remove --force "$wtpath" 2>/dev/null || rm -rf "$wtpath"
+      git -C "$bare" worktree prune
+      git -C "$bare" branch -D "$br" >/dev/null 2>&1
+    fi
+    removed=$((removed + 1))
+  done < <(git -C "$bare" worktree list --porcelain |
+    awk '/^worktree /{p=$2} /^branch /{b=$2; sub("refs/heads/","",b); print p"\t"b}')
+done
+
+verb=$([ "$apply" = 1 ] && echo deleted || echo "would delete")
+echo "$verb=$removed review=$review kept=$kept freed=$((${freed_kb:-0} / 1024))M"
+[ "$apply" = 1 ] || echo "dry run; pass --apply to delete"
