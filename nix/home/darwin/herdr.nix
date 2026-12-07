@@ -1,4 +1,10 @@
-{
+{pkgs, ...}: let
+  herdrGoto = pkgs.writeShellApplication {
+    name = "herdr-goto";
+    runtimeInputs = [pkgs.fzf pkgs.jq];
+    text = ''exec ${./herdr-goto.sh} "$@"'';
+  };
+in {
   xdg.configFile."herdr/config.toml".text = ''
     onboarding = false
 
@@ -14,6 +20,14 @@
     split_vertical = ["prefix+v", "cmd+w"]
     focus_pane_left = ["prefix+h", "cmd+h"]
     focus_pane_right = ["prefix+l", "cmd+l"]
-    goto = ["prefix+g", "cmd+k"]
+    goto = ["prefix+g"]
+
+    [[keys.command]]
+    key = "cmd+k"
+    type = "popup"
+    command = "${herdrGoto}/bin/herdr-goto"
+    description = "fuzzy space picker"
+    width = "60%"
+    height = "50%"
   '';
 }

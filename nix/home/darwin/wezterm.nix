@@ -109,6 +109,9 @@
       -- herdr binds cmd chords itself
       config.enable_kitty_keyboard = true
       config.disable_default_key_bindings = true
+      config.keys = {
+        { key = 'v', mods = 'SUPER', action = wezterm.action.PasteFrom 'Clipboard' },
+      }
       return config
     '';
   };
