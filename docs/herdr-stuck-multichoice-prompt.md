@@ -52,8 +52,9 @@ same repeated-cycling action.
   reproduce it. Points at something both multiplexers share (raw-mode pty
   handling, escape-sequence/query races, scrollback/copy-mode capturing
   keys) rather than a herdr bug specifically.
-- `~/.config/herdr/config.toml` has no custom keybindings — stock defaults,
-  `mouse_capture = true`.
+- `nix/home/darwin/herdr.nix` adds cmd-chord bindings (spaces, split,
+  pane focus, goto); WezTerm runs `enable_kitty_keyboard = true`. Both
+  postdate this capture, so recheck the bug with kitty mode on.
 - Caught one real occurrence live: session
   `~/.claude/projects/-Users-sprice--dotfiles/6fa1f40b-979e-422b-8c2b-8fcc926d2b4f.jsonl`.
   It was the preview-panel `AskUserQuestion` UI (single-select, 3 options,

@@ -106,6 +106,9 @@
       }
       config.bypass_mouse_reporting_modifiers = 'SUPER'
       config.quote_dropped_files = 'Posix'
+      -- herdr binds cmd chords itself
+      config.enable_kitty_keyboard = true
+      config.disable_default_key_bindings = true
       return config
     '';
   };

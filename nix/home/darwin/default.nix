@@ -29,6 +29,7 @@
     ../codex.nix
     ./iterm2
     ./aliasApplications.nix
+    ./herdr.nix
     ./rex.nix
     ./symlinks.nix
     ./vscode
