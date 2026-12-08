@@ -14,8 +14,8 @@ in {
     [keys]
     new_tab = ["prefix+c", "cmd+t"]
     new_workspace = ["prefix+shift+n", "cmd+n"]
-    next_workspace = ["cmd+alt+down"]
-    previous_workspace = ["cmd+alt+up"]
+    next_workspace = ["cmd+alt+down", "cmd+j"]
+    previous_workspace = ["cmd+alt+up", "cmd+k"]
     switch_workspace = ["prefix+shift+1..9", "cmd+1..9"]
     split_vertical = ["prefix+v", "cmd+w"]
     focus_pane_left = ["prefix+h", "cmd+h"]
@@ -23,7 +23,7 @@ in {
     goto = ["prefix+g"]
 
     [[keys.command]]
-    key = "cmd+k"
+    key = "cmd+p"
     type = "popup"
     command = "${herdrGoto}/bin/herdr-goto"
     description = "fuzzy space picker"
