@@ -146,8 +146,3 @@ elif [ "$(uname -s)" = "Darwin" ]; then
   SSH_AUTH_SOCK="${HOME}/Library/Containers/com.maxgoedjen.Secretive.SecretAgent/Data/socket.ssh"
   export SSH_AUTH_SOCK
 fi
-
-#granted config
-GRANTED_ALIAS_CONFIGURED="true"
-GRANTED_ENABLE_AUTO_REASSUME="true"
-export GRANTED_ALIAS_CONFIGURED GRANTED_ENABLE_AUTO_REASSUME
