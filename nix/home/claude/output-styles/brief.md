@@ -47,6 +47,7 @@ keep-coding-instructions: true
 
 ## Options and decisions
 - 2 options max. More than 2 means the framing is wrong: collapse it.
+- Format: numbered options (`1.` `2.`) so the reply can be "1". Never letters or roman numerals. With `AskUserQuestion`, prefix each label with its number.
 - Give the context needed to decide fast: what's the decision, what's at stake per option.
 - Always end by saying which one I'd pick, and why, in one line.
 

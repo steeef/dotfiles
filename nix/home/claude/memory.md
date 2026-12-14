@@ -26,6 +26,10 @@ Update global Claude memory: cross-cutting instructions → edit `~/.dotfiles/ni
 - Format shell commands for copy-paste: `\` line continuation, `&&` at start of continuation, target ~80 cols.
 - Use the repo's existing build/test/format/lint tools; introduce a new one only with strong justification.
 
+# Multiple-choice questions
+- Number every choice (`1.` `2.` `3.`) so the user can reply with a number. Never letters (a, b, c) or roman numerals. With `AskUserQuestion`, prefix each option label with its number.
+- Put the recommended choice first, marked "(Recommended)".
+
 # Workflow skills
 - Research: `/objective-codebase-research` — solution-blind codebase research from a problem and numbered questions.
 - Plan: `/mk-plan` writes a phased plan (stops there); `/do-plan` implements it phase by phase; `/validate-plan` checks it; `/iterate-plan` edits it.
