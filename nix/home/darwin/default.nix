@@ -9,7 +9,6 @@
     docker-credential-helpers
     fatsort
     fswatch
-    iterm2
     reattach-to-user-namespace
     terminal-notifier
     vale # prose linter; see nix/home/claude/skills/vale-check
@@ -27,7 +26,6 @@
   imports = [
     ../claude
     ../codex.nix
-    ./iterm2
     ./aliasApplications.nix
     ./herdr.nix
     ./rex.nix

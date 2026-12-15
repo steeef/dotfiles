@@ -82,8 +82,6 @@ In flux, but you should get:
 * The same list of command line utilities available on Linux and MacOS hosts.
 * Neovim as the default editor with a whole bunch of plugins installed.
 * `fzf` for fuzzy-finding in lists (e.g., zsh command history, directories, git branches)
-* Mac: `iTerm2` also installed via Home Manager on MacOS and synchronized to
-[its config](/nix/home/darwin/iterm2/com.googlecode.iterm2.plist).
 * Mac: `Virtual Studio Code` installed via Home Manager on MacOS.
 * Mac: Home Manager should create aliases in MacOS for its GUI apps in `~/Applications/Nix`.
 * Mac: `nix-darwin` should configure global settings according to my liking.
