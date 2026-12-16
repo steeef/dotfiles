@@ -111,6 +111,9 @@
       config.disable_default_key_bindings = true
       config.keys = {
         { key = 'v', mods = 'SUPER', action = wezterm.action.PasteFrom 'Clipboard' },
+        { key = '=', mods = 'SUPER', action = wezterm.action.IncreaseFontSize },
+        { key = '-', mods = 'SUPER', action = wezterm.action.DecreaseFontSize },
+        { key = '0', mods = 'SUPER', action = wezterm.action.ResetFontSize },
       }
       return config
     '';
