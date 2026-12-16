@@ -30,6 +30,7 @@ Update global Claude memory: cross-cutting instructions → edit `~/.dotfiles/ni
 - Number every choice (`1.` `2.` `3.`) so the user can reply with a number. Never letters (a, b, c) or roman numerals. With `AskUserQuestion`, prefix each option label with its number.
 - Exception: when a hook or skill names exact option labels (e.g. "Watch this PR"), use those labels verbatim, with no number prefix.
 - Put the recommended choice first, marked "(Recommended)".
+- Emit numbered options at top level, never nested under a bullet: the renderer relabels nested `1.` `2.` as `a.` `b.`.
 
 # Workflow skills
 - Research: `/objective-codebase-research` — solution-blind codebase research from a problem and numbered questions.
