@@ -2,6 +2,7 @@
   config,
   lib,
   pkgs,
+  machine,
   ...
 }: {
   # Let Home Manager install and manage itself.
@@ -131,26 +132,27 @@
     threshold = 70
   '';
 
-  imports = [
-    ./atuin.nix
-    ./bat.nix
-    ./btop
-    ./direnv.nix
-    ./directories.nix
-    ./editorconfig.nix
-    ./firefox
-    ./fzf.nix
-    ./gh.nix
-    ./git
-    ./k9s
-    ./neovim.nix
-    ./nix-index.nix
-    ./oh-my-posh
-    ./ripgrep.nix
-    ./rsnapshot.nix
-    ./symlinks.nix
-    ./tmux
-    ./zoxide.nix
-    ./zsh
-  ];
+  imports =
+    [
+      ./atuin.nix
+      ./bat.nix
+      ./btop
+      ./direnv.nix
+      ./directories.nix
+      ./editorconfig.nix
+      ./firefox
+      ./fzf.nix
+      ./gh.nix
+      ./git
+      ./neovim.nix
+      ./nix-index.nix
+      ./oh-my-posh
+      ./ripgrep.nix
+      ./rsnapshot.nix
+      ./symlinks.nix
+      ./tmux
+      ./zoxide.nix
+      ./zsh
+    ]
+    ++ lib.optionals (machine == "ltm-3914") [./k9s];
 }
