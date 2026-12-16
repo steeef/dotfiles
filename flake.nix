@@ -177,15 +177,18 @@
 
     homeConfigurations."${username}@linux" = mkHomeConfig {
       system = "x86_64-linux";
+      machine = "linux";
     };
 
     homeConfigurations."${username}@ltm-3914" = mkHomeConfig {
       system = "aarch64-darwin";
+      machine = "ltm-3914";
       extraModules = [./nix/home/darwin/telemetry.nix];
     };
 
     homeConfigurations."${username}@sp" = mkHomeConfig {
       system = "aarch64-darwin";
+      machine = "sp";
     };
   };
 }
