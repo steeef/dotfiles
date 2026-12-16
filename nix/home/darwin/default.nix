@@ -2,6 +2,7 @@
   targets.genericLinux.enable = false;
 
   home.packages = with pkgs; [
+    ast-grep # structural code search; used as a Claude Code skill/MCP
     bento4 # mp4decrypt — Apple Music DRM decrypt for gamdl (music tool)
     cmake
     colima
@@ -26,6 +27,7 @@
   imports = [
     ../claude
     ../codex.nix
+    ../pi.nix
     ./aliasApplications.nix
     ./herdr.nix
     ./rex.nix
