@@ -13,7 +13,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
 - `nix/home/zsh/initExtraFirst.zsh` enables p10k instant prompt.
 - `nix/home/symlinks.nix` symlinks `.p10k.zsh` from `zsh/p10k.zsh`.
 - There is no explicit oh-my-posh initialization in zsh files; only config under `nix/home/oh-my-posh/`.
-- Zsh integrations also exist in `nix/home/granted.nix` and `nix/home/nix-index.nix`.
+- Zsh integrations also exist in `nix/home/nix-index.nix`.
 
 #### Proposed change (diff)
 
@@ -29,7 +29,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
 +**Shell**: zsh with home-manager module at `nix/home/zsh/`
 +**Prompt**: p10k instant prompt is enabled (`nix/home/zsh/initExtraFirst.zsh`) with `.p10k.zsh` symlinked from `zsh/p10k.zsh`; oh-my-posh config exists in `nix/home/oh-my-posh/` but is not explicitly initialized in zsh - verify at runtime
 +**Plugin Manager**: zgenom (10+ plugins)
-+**Integrations**: atuin, fzf, direnv, granted, nix-index (all with zsh integrations enabled)
++**Integrations**: atuin, fzf, direnv, nix-index (all with zsh integrations enabled)
 +**Custom Config**: `zsh/after/` and `zsh/before/` in repo, symlinked to `~/.zsh/*` via `nix/home/symlinks.nix`; `~/.zshrc.d` is sourced for local overrides
 ```
 
@@ -40,7 +40,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
 #### Evidence
 
 - `nix/home/zsh/default.nix` sets `EDITOR`, `VISUAL`, `SUDO_EDITOR` only for zsh.
-- `nix/home/zsh/initExtra.zsh` sets `PATH`, `LIBRARY_PATH`, `SSH_AUTH_SOCK`, `GRANTED_*`.
+- `nix/home/zsh/initExtra.zsh` sets `PATH`, `LIBRARY_PATH`, `SSH_AUTH_SOCK`.
 - `zsh/after/aws-vault.zsh` sets `AWS_VAULT_KEYCHAIN_NAME`.
 - `zsh/after/nix-direnv.zsh` sets `DIRENV_WARN_TIMEOUT`.
 
@@ -56,7 +56,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
 +### Phase 1.5: Normalize shared env/path (shell-agnostic)
 +
 +1. Move `EDITOR`, `VISUAL`, `SUDO_EDITOR` from `programs.zsh.sessionVariables` into `home.sessionVariables` so fish inherits them.
-+2. Move `SSH_AUTH_SOCK`, `GRANTED_*`, `DIRENV_WARN_TIMEOUT`, and `AWS_VAULT_KEYCHAIN_NAME` into `home.sessionVariables` with OS conditionals (Darwin 1Password path vs Linux agent socket).
++2. Move `SSH_AUTH_SOCK`, `DIRENV_WARN_TIMEOUT`, and `AWS_VAULT_KEYCHAIN_NAME` into `home.sessionVariables` with OS conditionals (Darwin 1Password path vs Linux agent socket).
 +3. Move PATH and `LIBRARY_PATH` mutations from `nix/home/zsh/initExtra.zsh` to `home.sessionPath`/`home.sessionVariables` (avoid `.zgenom/bin` in fish PATH; keep zsh-only if needed).
 @@
 -## Files to Modify
@@ -65,7 +65,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
 -- `nix/home/default.nix` - add fish and starship imports, remove fish disable block
 +- `nix/home/default.nix` - add fish/starship imports; move shared sessionVariables/sessionPath out of zsh
 +- `nix/home/zsh/default.nix` - remove zsh-only sessionVariables once moved
-+- `nix/home/zsh/initExtra.zsh` - drop PATH/SSH_AUTH_SOCK/GRANTED exports after migration
++- `nix/home/zsh/initExtra.zsh` - drop PATH/SSH_AUTH_SOCK exports after migration
 +- `zsh/after/aws-vault.zsh` - keep functions; move AWS_VAULT_KEYCHAIN_NAME to shell-agnostic env
 +- `zsh/after/nix-direnv.zsh` - keep hook; move DIRENV_WARN_TIMEOUT to shell-agnostic env
 +- `nix/home/symlinks.nix` - add `~/.config/fish` symlink (if using repo-managed fish configs)
@@ -78,7 +78,7 @@ This review focuses on correctness, integration risk, maintainability, and perfo
  1. Run `hms` to apply fish config
  2. Open new terminal, verify fish launches (via terminal config or zsh bootstrap)
 -3. Test each integration:
-+3. Verify shared env and PATH in both fish and zsh (`echo $EDITOR`, `echo $SSH_AUTH_SOCK`, `echo $GRANTED_ALIAS_CONFIGURED`, `echo $DIRENV_WARN_TIMEOUT`, confirm `~/.local/bin` and `~/.bin` in PATH)
++3. Verify shared env and PATH in both fish and zsh (`echo $EDITOR`, `echo $SSH_AUTH_SOCK`, `echo $DIRENV_WARN_TIMEOUT`, confirm `~/.local/bin` and `~/.bin` in PATH)
 +4. Test each integration:
     - `atuin` history search works (press Up, verify history appears)
     - `fzf` keybindings work (Ctrl+R for history, Ctrl+T for file picker)
