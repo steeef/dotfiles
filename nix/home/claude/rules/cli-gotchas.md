@@ -9,9 +9,10 @@
 - Editing an existing comment is allowed: `acli jira workitem comment update` has no skill wrapper, so convert the markdown first (`markdown_to_adf.py file.md > c.json` in the jira plugin's `scripts/`; jira 0.2.2 has no `--comment` flag, so check `--help` after plugin upgrades), then `acli jira workitem comment update --key KEY --id ID --body-adf c.json`. Never use `--body` or `--body-file` (plain text). Find the id with `fetch_comments.py`. Verified 2026-11-06 on AIF-149.
 
 ## aws (AWS CLI)
-- Run `aws` commands bare. The shell's `$AWS_PROFILE` is the right profile ~99% of the time, so `--profile` stays off the command line.
+- Call `aws` directly; the default profile and shell credentials are already set.
+- Target the `tatari-tv` (prod) account for every resource, including dev/test clusters. ~95% of infra lives there.
+- Add `--profile <name>` when the task names a different account.
 - On an auth or access error, run `aws sts get-caller-identity` and report the identity it returns.
-- Ask about profiles only when the task names an account or environment the current identity can't reach.
 
 ## gh (GitHub CLI)
 - Two accounts are logged in: `stephen-tatari` (work, active by default) and `steeef` (personal). Personal repos (e.g. `steeef/dotfiles`, pushed via the `personal-github` SSH host alias) reject PR/issue creation under the work account with `GraphQL: must be a collaborator`.
